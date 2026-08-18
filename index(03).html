@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark overflow-hidden h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="李明轩个人简历 - AI数据标注/信息整理/内容审核实习生，山东大学自动化专业，获阿里巴巴达摩院AI训练师高级认证。">
+<title>李明轩 · 个人全屏简历</title>
+
+<!-- 字体：Plus Jakarta Sans & JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.25);
+    color: #38bdf8;
+  }
+
+  /* 动态霓虹流光渐变 */
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .text-dynamic-gradient {
+    background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 25%, #818cf8 50%, #c084fc 75%, #f472b6 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 8s ease infinite;
+  }
+
+  /* 聚光灯跟随卡片 */
+  .spotlight-card {
+    position: relative;
+    background: rgba(11, 17, 32, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.35s, box-shadow 0.35s;
+  }
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(850px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(34, 211, 238, 0.16), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+  }
+  .spotlight-card:hover::before { opacity: 1; }
+  .spotlight-card:hover {
+    border-color: rgba(34, 211, 238, 0.45);
+    box-shadow: 0 30px 70px -12px rgba(34, 211, 238, 0.18);
+  }
+
+  /* 3D 翻转卡片 */
+  .perspective-1000 { perspective: 1000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+  .skill-card:hover .flipper,
+  .skill-card.flipped .flipper {
+    transform: rotateY(180deg);
+  }
+
+  /* 动态彩色星云光斑动画 */
+  @keyframes orbFlow1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.35; }
+    50% { transform: translate(60px, -40px) rotate(180deg) scale(1.25); opacity: 0.5; }
+  }
+  @keyframes orbFlow2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.3; }
+    50% { transform: translate(-50px, 50px) rotate(-180deg) scale(1.3); opacity: 0.45; }
+  }
+  @keyframes orbFlow3 {
+    0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.2; }
+    50% { transform: scale(1.4) translate(-30px, -30px); opacity: 0.35; }
+  }
+
+  .nebula-1 { animation: orbFlow1 18s infinite ease-in-out; }
+  .nebula-2 { animation: orbFlow2 22s infinite ease-in-out; }
+  .nebula-3 { animation: orbFlow3 15s infinite ease-in-out; }
+
+  /* 页面全屏滑动容器 */
+  #deckSlider {
+    transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+  }
+
+  /* ==================== 灵动漂浮碎片核心动画 ==================== */
+  .floating-scene {
+    position: relative;
+    overflow: hidden;
+  }
+  .floating-fragment {
+    position: absolute;
+    z-index: 10;
+    cursor: pointer;
+    will-change: transform;
+    animation: fragDrift 8s ease-in-out infinite alternate;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+  .floating-fragment:hover {
+    animation-play-state: paused;
+    transform: scale(1.08) translateY(-4px) !important;
+    z-index: 30 !important;
+    box-shadow: 0 15px 35px rgba(34, 211, 238, 0.35);
+  }
+
+  @keyframes fragDrift {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(10px, -15px); }
+    50% { transform: translate(-12px, -8px); }
+    75% { transform: translate(8px, -20px); }
+    100% { transform: translate(-6px, -4px); }
+  }
+
+  /* 错峰漂浮轨迹与延迟 */
+  .frag-1 { top: 10%; left: 6%; animation-duration: 9s; animation-delay: 0s; }
+  .frag-2 { top: 12%; right: 8%; animation-duration: 11s; animation-delay: 1.2s; }
+  .frag-3 { top: 38%; left: 3%; animation-duration: 8.5s; animation-delay: 0.5s; }
+  .frag-4 { top: 36%; right: 4%; animation-duration: 10.5s; animation-delay: 2s; }
+  .frag-5 { bottom: 22%; left: 8%; animation-duration: 9.5s; animation-delay: 1.5s; }
+  .frag-6 { bottom: 20%; right: 8%; animation-duration: 8s; animation-delay: 0.8s; }
+  .frag-7 { bottom: 6%; left: 24%; animation-duration: 12s; animation-delay: 2.5s; }
+  .frag-8 { bottom: 6%; right: 24%; animation-duration: 10s; animation-delay: 1.8s; }
+
+  @media print {
+    .no-print { display: none !important; }
+    html, body { overflow: visible !important; height: auto !important; }
+    #deckSlider { transform: none !important; display: block !important; }
+    .deck-page { height: auto !important; min-height: 100vh !important; page-break-after: always !important; }
+    #starCanvas { display: none !important; }
+  }
+</style>
+</head>
+<body class="bg-[#04060c] text-slate-200 font-sans antialiased h-full overflow-hidden relative select-none text-base">
+
+<!-- ==================== 1. 超高辨识度 动态星空+星云+流星 Canvas ==================== -->
+<canvas id="starCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+<!-- ==================== 2. 浓郁深空星云流光层 ==================== -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+  <!-- 蓝青色大星云 -->
+  <div class="nebula-1 absolute -top-20 -left-20 w-[900px] h-[900px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan-500/35 via-sky-600/20 to-transparent rounded-full blur-[130px]"></div>
+  <!-- 极客紫红星云 -->
+  <div class="nebula-2 absolute -bottom-20 -right-20 w-[950px] h-[950px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-600/35 via-pink-600/20 to-transparent rounded-full blur-[140px]"></div>
+  <!-- 中央呼吸光晕 -->
+  <div class="nebula-3 absolute top-1/3 left-1/3 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-500/20 via-blue-600/10 to-transparent rounded-full blur-[120px]"></div>
+  <!-- 几何科技底纹 -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b18_1px,transparent_1px),linear-gradient(to_bottom,#1e293b18_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+</div>
+
+<!-- ==================== 顶部胶囊导航栏 ==================== -->
+<header class="fixed top-6 inset-x-0 z-50 flex justify-center px-4 no-print">
+  <nav class="flex items-center justify-between gap-4 sm:gap-8 px-6 sm:px-8 py-3.5 rounded-full bg-slate-950/85 backdrop-blur-2xl border border-white/15 shadow-2xl max-w-5xl w-full">
+    <div class="flex items-center gap-3 text-base font-black text-white cursor-pointer" onclick="goToPage(0)">
+      <span class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></span>
+      李明轩
+    </div>
+
+    <div class="hidden md:flex items-center gap-1.5 text-sm font-semibold text-slate-400">
+      <button onclick="goToPage(0)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all text-cyan-300 bg-white/10" data-index="0">个人简介</button>
+      <button onclick="goToPage(1)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all" data-index="1">亮点成果</button>
+      <button onclick="goToPage(2)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all" data-index="2">经历</button>
+      <button onclick="goToPage(3)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all" data-index="3">项目经历</button>
+      <button onclick="goToPage(4)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all" data-index="4">技能矩阵</button>
+      <button onclick="goToPage(5)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all" data-index="5">我的信条</button>
+      <button onclick="goToPage(6)" class="nav-tab-btn px-4 py-2 rounded-full hover:text-cyan-300 hover:bg-white/5 transition-all" data-index="6">教育与证书</button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button onclick="window.print()" class="p-2.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all" title="打印简历">
+        <i data-lucide="printer" class="w-4 h-4"></i>
+      </button>
+      <button onclick="copyEmail()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 via-indigo-500/20 to-pink-500/20 hover:from-cyan-500/30 hover:to-pink-500/30 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-bold transition-all shadow-md">
+        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+        <span>复制邮箱</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ==================== 右侧分页指示器 ==================== -->
+<aside class="fixed right-8 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-4 no-print">
+  <div class="text-xs font-mono text-cyan-400 font-bold mb-1" id="pageCounter">01 / 07</div>
+  <button onclick="goToPage(0)" class="deck-dot w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20 transition-all" title="个人简介"></button>
+  <button onclick="goToPage(1)" class="deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all" title="亮点成果"></button>
+  <button onclick="goToPage(2)" class="deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all" title="经历"></button>
+  <button onclick="goToPage(3)" class="deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all" title="项目经历"></button>
+  <button onclick="goToPage(4)" class="deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all" title="技能矩阵"></button>
+  <button onclick="goToPage(5)" class="deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all" title="我的信条"></button>
+  <button onclick="goToPage(6)" class="deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all" title="教育与证书"></button>
+</aside>
+
+<!-- ==================== 底部控制栏 ==================== -->
+<div class="fixed bottom-6 inset-x-0 z-40 flex justify-between items-center px-10 text-xs sm:text-sm font-mono text-slate-400 pointer-events-none no-print">
+  <div class="flex items-center gap-2.5">
+    <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-white font-bold">↑ / ↓</span>
+    <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-white font-bold">← / →</span>
+    <span>滚轮或键盘切换板块</span>
+  </div>
+  <div class="flex items-center gap-3 pointer-events-auto">
+    <button onclick="prevPage()" class="p-2.5 rounded-full bg-slate-900/90 border border-white/15 hover:border-cyan-500/40 text-slate-300 hover:text-white transition-all shadow-lg" title="上一页">
+      <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+    <button onclick="nextPage()" class="p-2.5 rounded-full bg-slate-900/90 border border-white/15 hover:border-cyan-500/40 text-slate-300 hover:text-white transition-all shadow-lg" title="下一页">
+      <i data-lucide="chevron-down" class="w-5 h-5"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== 全屏滑块容器 ==================== -->
+<div id="deckSlider" class="w-full h-full">
+
+  <!-- ==================== 第一页：个人简介 ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div class="spotlight-card w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4">
+        <span class="flex items-center gap-2.5 text-cyan-400 font-bold">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+          个人简介
+        </span>
+        <span class="text-xs sm:text-sm text-slate-400">山东大学 · 自动化专业</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center my-auto">
+        <div class="lg:col-span-4 flex flex-col items-center text-center space-y-5">
+          <div class="relative w-48 h-48 sm:w-52 sm:h-52 rounded-3xl p-1.5 bg-gradient-to-br from-cyan-400 via-indigo-500 to-pink-500 border border-white/15 shadow-2xl">
+            <picture>
+              <source srcset="logol.webp" type="image/webp">
+              <img src="logol.jpg" alt="李明轩的头像" class="w-full h-full object-cover rounded-[22px]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            </picture>
+            <div class="hidden w-full h-full items-center justify-center font-black text-6xl text-white bg-indigo-600 rounded-[22px]">李</div>
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-3xl font-black text-white tracking-tight">李明轩</h2>
+            <p class="text-sm sm:text-base text-cyan-400 font-semibold">自动化专业（准大一）</p>
+          </div>
+          <div class="px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium">
+            求职意向：AI数据标注 / 信息整理 / 内容审核实习（可远程）
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight">
+              你好，我是 <span class="text-dynamic-gradient">李明轩</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-cyan-300 font-bold">
+              “让每一条数据，都成为可信赖的决策”
+            </p>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed text-justify">
+            山东大学自动化专业准大一学生，高考理科650+。具备扎实的理科基础与较强的信息整理能力，熟悉AI数据标注全流程，获阿里巴巴达摩院人工智能训练师（高级）认证。善于快速学习新工具与新流程，沟通表达清晰，抗压执行力强，期望在数据标注、信息整理或内容审核岗位上发挥所长。
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-950/80 border border-white/10 text-slate-200">Python</span>
+            <span class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-950/80 border border-white/10 text-slate-200">Markdown</span>
+            <span class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-950/80 border border-white/10 text-slate-200">Label Studio</span>
+            <span class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-950/80 border border-white/10 text-slate-200">EasyData</span>
+            <span class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-950/80 border border-white/10 text-slate-200">飞书/腾讯文档</span>
+            <span class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-slate-950/80 border border-white/10 text-slate-200">GitHub</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-5 border-t border-white/10">
+            <a href="tel:15637243363" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold text-slate-100 transition-all shadow-md hover:-translate-y-0.5">
+              <i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i>
+              156-3724-3363
+            </a>
+            <a href="https://github.com/xmlpyd" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold text-slate-100 transition-all shadow-md hover:-translate-y-0.5">
+              <i data-lucide="github" class="w-4 h-4 text-indigo-400"></i>
+              github.com/xmlpyd
+            </a>
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 text-sm font-semibold transition-all shadow-md hover:-translate-y-0.5">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              430921413@qq.com
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between">
+        <span>按空格键或向下键翻页</span>
+        <span>第 1 页 / 共 7 页</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第二页：亮点成果 ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div class="spotlight-card w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4">
+        <span class="flex items-center gap-2.5 text-cyan-400 font-bold">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          亮点成果
+        </span>
+        <span class="text-xs sm:text-sm text-slate-400">用数字说话，每一项成绩都有据可查</span>
+      </div>
+
+      <div class="space-y-3 my-2">
+        <h2 class="text-3xl sm:text-5xl font-black text-white">核心亮点成果</h2>
+        <p class="text-sm sm:text-base text-slate-400">扎实的理科功底，结合在志愿整合、家教与志愿服务中的具体产出</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 my-auto">
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 space-y-3 hover:border-cyan-500/40 transition-all shadow-lg">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-2">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div class="text-4xl font-black font-mono text-white">高考 650+</div>
+          <div class="text-sm text-cyan-400 font-bold">河南理科考生</div>
+          <p class="text-sm text-slate-300 leading-relaxed pt-1">扎实理科基础与学习能力</p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 space-y-3 hover:border-indigo-500/40 transition-all shadow-lg">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-2">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          </div>
+          <div class="text-4xl font-black font-mono text-white">提升 20%+</div>
+          <div class="text-sm text-indigo-400 font-bold">家教辅导成效</div>
+          <p class="text-sm text-slate-300 leading-relaxed pt-1">家教辅导帮助学生数学成绩显著提升</p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 space-y-3 hover:border-pink-500/40 transition-all shadow-lg">
+          <div class="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 mb-2">
+            <i data-lucide="database" class="w-6 h-6"></i>
+          </div>
+          <div class="text-4xl font-black font-mono text-white">500+ 条信息</div>
+          <div class="text-sm text-pink-400 font-bold">志愿填报数据库</div>
+          <p class="text-sm text-slate-300 leading-relaxed pt-1">志愿填报数据库，检索效率提升80%</p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 space-y-3 hover:border-purple-500/40 transition-all shadow-lg">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-2">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <div class="text-4xl font-black font-mono text-white">AI训练师高级</div>
+          <div class="text-sm text-purple-400 font-bold">达摩院认证</div>
+          <p class="text-sm text-slate-300 leading-relaxed pt-1">达摩院认证，熟悉标注全流程</p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 space-y-3 sm:col-span-2 lg:col-span-2 hover:border-sky-500/40 transition-all shadow-lg">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-2">
+            <i data-lucide="book-marked" class="w-6 h-6"></i>
+          </div>
+          <div class="text-4xl font-black font-mono text-white">日均 200+ 册 · 准确率 99% 以上</div>
+          <div class="text-sm text-sky-400 font-bold">图书馆志愿者经历</div>
+          <p class="text-sm text-slate-300 leading-relaxed pt-1">图书馆志愿者，准确率99%以上</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between">
+        <span>按空格键或向下键翻页</span>
+        <span>第 2 页 / 共 7 页</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第三页：经历 ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div class="spotlight-card w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4">
+        <span class="flex items-center gap-2.5 text-indigo-400 font-bold">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          经历
+        </span>
+        <div class="flex p-1.5 rounded-full bg-slate-950 border border-white/15">
+          <button onclick="switchTab('exp', 0)" class="exp-tab-btn px-5 py-2 rounded-full font-bold transition-all bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 text-xs sm:text-sm" data-index="0">校园经历</button>
+          <button onclick="switchTab('exp', 1)" class="exp-tab-btn px-4 py-2 rounded-full font-bold transition-all text-slate-400 hover:text-white text-xs sm:text-sm" data-index="1">兼职实习</button>
+        </div>
+      </div>
+
+      <!-- 1. 校园经历 -->
+      <div id="exp-panel-0" class="exp-panel space-y-7 my-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <div>
+            <h3 class="text-3xl font-black text-white flex items-center gap-3">
+              图书馆志愿者
+              <span class="text-xs sm:text-sm px-3.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">信息整理与读者服务</span>
+            </h3>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5">图书分类、编目、上架及读者咨询引导</p>
+          </div>
+          <span class="text-sm font-mono text-indigo-400 bg-indigo-500/10 px-4 py-1.5 rounded-full border border-indigo-500/30 w-fit font-bold">
+            2026.07 – 2026.08
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-5 py-5 px-8 rounded-3xl bg-slate-950/70 border border-white/10 text-center shadow-inner">
+          <div>
+            <div class="text-3xl sm:text-4xl font-black font-mono text-cyan-400">200+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">日均册数</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-black font-mono text-indigo-400">99%</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">准确率</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-black font-mono text-pink-400">300+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">服务人次</div>
+          </div>
+        </div>
+
+        <ul class="space-y-3.5 text-base sm:text-lg text-slate-200 leading-relaxed list-disc list-outside ml-6 marker:text-cyan-400">
+          <li>参与图书分类、编目、上架及日常巡架工作，日均处理图书200+册，馆藏定位准确率维持在99%以上；</li>
+          <li>协助读者咨询、借还书引导及阅览室秩序维护，累计服务读者300+人次，获得馆员与读者一致好评；</li>
+          <li>优化图书归架流程，提出按索书号分区定位建议，使志愿者找书与上架效率提升约30%；</li>
+          <li>整理高频读者咨询问题，编写FAQ文档并更新至馆内指引，重复咨询量减少约20%。</li>
+        </ul>
+      </div>
+
+      <!-- 2. 兼职实习 -->
+      <div id="exp-panel-1" class="exp-panel hidden space-y-7 my-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <div>
+            <h3 class="text-3xl font-black text-white flex items-center gap-3">
+              兼职家教
+              <span class="text-xs sm:text-sm px-3.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">自主招生辅导</span>
+            </h3>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5">负责初中生数学与英语一对一辅导</p>
+          </div>
+          <span class="text-sm font-mono text-cyan-400 bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/30 w-fit font-bold">
+            2026.06 – 2026.08
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-5 py-5 px-8 rounded-3xl bg-slate-950/70 border border-white/10 text-center shadow-inner">
+          <div>
+            <div class="text-3xl sm:text-4xl font-black font-mono text-cyan-400">40+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">课时</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-black font-mono text-indigo-400">20%+</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">成绩提升</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-black font-mono text-pink-400">100%</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">满意度</div>
+          </div>
+        </div>
+
+        <ul class="space-y-3.5 text-base sm:text-lg text-slate-200 leading-relaxed list-disc list-outside ml-6 marker:text-indigo-400">
+          <li>负责初中生数学与英语一对一辅导，通过学情诊断制定个性化教学方案，累计授课40+课时；</li>
+          <li>针对学生薄弱环节整理知识框架、错题集与专项练习，帮助学生数学成绩提升20%以上，班级排名前进10+名；</li>
+          <li>定期向家长反馈学习进度并动态调整教学策略，家长满意度100%，并获得2位新学生转介绍。</li>
+        </ul>
+      </div>
+
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between">
+        <span>按空格键或向下键翻页</span>
+        <span>第 3 页 / 共 7 页</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第四页：项目经历 ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div class="spotlight-card w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4">
+        <span class="flex items-center gap-2.5 text-sky-400 font-bold">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          项目经历
+        </span>
+        <div class="flex p-1.5 rounded-full bg-slate-950 border border-white/15">
+          <button onclick="switchTab('proj', 0)" class="proj-tab-btn px-5 py-2 rounded-full font-bold transition-all bg-sky-500/25 text-sky-300 border border-sky-500/40 text-xs sm:text-sm" data-index="0">个人实践</button>
+          <button onclick="switchTab('proj', 1)" class="proj-tab-btn px-4 py-2 rounded-full font-bold transition-all text-slate-400 hover:text-white text-xs sm:text-sm" data-index="1">校园项目</button>
+        </div>
+      </div>
+
+      <!-- 个人实践 -->
+      <div id="proj-panel-0" class="proj-panel grid grid-cols-1 md:grid-cols-2 gap-8 my-auto">
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 flex flex-col justify-between space-y-4 hover:border-cyan-500/40 transition-all shadow-lg">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">社交媒体个人IP打造与家教需求精准对接</h3>
+              <span class="text-xs font-mono text-slate-400 shrink-0 font-semibold">2026.06 – 2026.08</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">短视频策划</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">文案撰写</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">内容审核</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">用户运营</span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-slate-300 leading-relaxed list-disc list-outside ml-5 marker:text-cyan-400">
+              <li>自主策划并发布高考经验分享与家教求职短视频，将高中三年学习方法、理科650+学科优势及辅导规划提炼为结构化文案；</li>
+              <li>熟悉短视频平台内容分发机制与引流限制，在文案及评论区进行严格敏感词排查与合规性审核，确保账号安全及信息有效触达；</li>
+              <li>通过后台私信及评论互动，收集并处理家长咨询信息20条，完成初步沟通与线索清洗，精准筛选出3位高匹配度学生。</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 text-sm font-bold text-amber-300 flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+            成果：成功达成2份家教合作，展现较强的沟通表达与需求转化能力
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 flex flex-col justify-between space-y-4 hover:border-cyan-500/40 transition-all shadow-lg">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">高考志愿填报信息整合与共享文档建设</h3>
+              <span class="text-xs font-mono text-slate-400 shrink-0 font-semibold">2026.06 – 2026.07</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">飞书文档</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">腾讯文档</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">数据清洗</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">结构化呈现</span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-slate-300 leading-relaxed list-disc list-outside ml-5 marker:text-cyan-400">
+              <li>主动搜集并整理全国30+所目标高校的自动化专业录取分数线、课程设置及就业去向；</li>
+              <li>运用飞书/腾讯文档建立结构化数据库，设计多维度筛选标签（985/211、保研率、男女比例）；</li>
+              <li>将文档分享给50+名同届考生及家长，提供数据查询支持，使信息检索效率提升80%，获得广泛好评。</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 text-sm font-bold text-amber-300 flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+            成果：整理500+条有效信息，检索效率提升80%，分享给50+名考生家长
+          </div>
+        </div>
+      </div>
+
+      <!-- 校园项目 -->
+      <div id="proj-panel-1" class="proj-panel hidden grid grid-cols-1 md:grid-cols-2 gap-8 my-auto">
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 flex flex-col justify-between space-y-4 hover:border-indigo-500/40 transition-all shadow-lg">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">校园信息整合与共享文档建设</h3>
+              <span class="text-xs font-mono text-slate-400 shrink-0 font-semibold">2024.09 – 2025.01</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">文档管理</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">目录索引</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">团队协作</span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-slate-300 leading-relaxed list-disc list-outside ml-5 marker:text-indigo-400">
+              <li>针对高中阶段学习资料分散、查找效率低的问题，牵头建立班级共享文档库，分类整理各科笔记、试卷与错题资源200+份；</li>
+              <li>设计文档命名规范与目录索引，使资料查找时间从平均10分钟缩短至2分钟以内，使用率达90%以上；</li>
+              <li>项目成果被年级组推广至全年级12个班级，累计服务学生600+人，锻炼了信息检索、数据归类与结构化呈现能力。</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/10 text-sm font-bold text-amber-300 flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+            成果：成果推广至全年级12个班级，累计服务学生600+人
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between">
+        <span>按空格键或向下键翻页</span>
+        <span>第 4 页 / 共 7 页</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第五页：技能矩阵 ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div class="spotlight-card w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4">
+        <span class="flex items-center gap-2.5 text-purple-400 font-bold">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          技能矩阵
+        </span>
+        <span class="text-xs sm:text-sm text-slate-400">悬停或点击卡片，翻看背后的故事 · 工具为能，方法为道</span>
+      </div>
+
+      <div class="space-y-2 my-2">
+        <h2 class="text-3xl sm:text-5xl font-black text-white">技能矩阵体系</h2>
+        <p class="text-sm sm:text-base text-slate-400">悬停或点击卡片即可翻转查看具体实战说明</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto">
+        <!-- AI与数据标注 -->
+        <div class="p-6 rounded-3xl bg-slate-950/70 border border-white/10 space-y-4 shadow-lg">
+          <h3 class="text-sm font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            AI与数据标注
+          </h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">数据标注全流程</span>
+                    <span class="font-mono text-cyan-400 font-extrabold text-base">85%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-cyan-400 to-sky-400 h-full rounded-full" style="width: 85%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-cyan-950 to-indigo-950 border border-cyan-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-cyan-300">清洗、标注、质检</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">全链路熟悉</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">数据清洗与分类</span>
+                    <span class="font-mono text-cyan-400 font-extrabold text-base">80%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-cyan-400 to-sky-400 h-full rounded-full" style="width: 80%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-cyan-950 to-indigo-950 border border-cyan-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-cyan-300">让杂乱数据变得有序可用</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">结构化梳理</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">Label Studio</span>
+                    <span class="font-mono text-cyan-400 font-extrabold text-base">72%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-cyan-400 to-sky-400 h-full rounded-full" style="width: 72%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-cyan-950 to-indigo-950 border border-cyan-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-cyan-300">文本/图像标注平台实操</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">熟练使用配置</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">EasyData</span>
+                    <span class="font-mono text-cyan-400 font-extrabold text-base">72%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-cyan-400 to-sky-400 h-full rounded-full" style="width: 72%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-cyan-950 to-indigo-950 border border-cyan-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-cyan-300">阿里数据标注平台熟练使用</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">达摩院认证支撑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 编程与工具 -->
+        <div class="p-6 rounded-3xl bg-slate-950/70 border border-white/10 space-y-4 shadow-lg">
+          <h3 class="text-sm font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="code" class="w-4 h-4"></i>
+            编程与工具
+          </h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">Python 基础</span>
+                    <span class="font-mono text-indigo-400 font-extrabold text-base">60%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-indigo-400 to-pink-400 h-full rounded-full" style="width: 60%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-950 to-pink-950 border border-indigo-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-indigo-300">能写数据处理脚本</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">解决实际问题</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">Markdown</span>
+                    <span class="font-mono text-indigo-400 font-extrabold text-base">88%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-indigo-400 to-pink-400 h-full rounded-full" style="width: 88%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-950 to-pink-950 border border-indigo-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-indigo-300">结构化文档</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">是我的日常语言</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">GitHub</span>
+                    <span class="font-mono text-indigo-400 font-extrabold text-base">55%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-indigo-400 to-pink-400 h-full rounded-full" style="width: 55%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-950 to-pink-950 border border-indigo-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-indigo-300">版本协作与基础操作</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">代码管理规范</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-card h-36 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+              <div class="flipper relative w-full h-full transform-style-3d transition-transform duration-500 rounded-2xl">
+                <div class="skill-face absolute inset-0 backface-hidden bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="font-bold text-slate-100">飞书 / 腾讯文档</span>
+                    <span class="font-mono text-indigo-400 font-extrabold text-base">90%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
+                    <div class="bg-gradient-to-r from-indigo-400 to-pink-400 h-full rounded-full" style="width: 90%"></div>
+                  </div>
+                  <span class="text-xs text-slate-400 text-right font-medium">翻看 ↻</span>
+                </div>
+                <div class="skill-face absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-950 to-pink-950 border border-indigo-400/50 rounded-2xl p-4 flex flex-col justify-center text-white">
+                  <div class="text-sm font-bold text-indigo-300">500+条信息结构化</div>
+                  <div class="text-xs text-slate-200 mt-1.5 leading-relaxed">管理实战经验</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between">
+        <span>按空格键或向下键翻页</span>
+        <span>第 5 页 / 共 7 页</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第六页：我的信条（完全动态四处漂浮移动） ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div id="philosophyScene" class="spotlight-card floating-scene w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      
+      <!-- 顶部标题 -->
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4 z-20 relative">
+        <span class="flex items-center gap-2.5 text-emerald-400 font-bold">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          我的信条
+        </span>
+        <span class="text-xs sm:text-sm text-slate-400">从500+条数据到图书馆归架，提炼出的信息整理之道</span>
+      </div>
+
+      <!-- 中心核心理念（背景层） -->
+      <div class="text-center space-y-4 my-auto z-10 pointer-events-none relative py-12">
+        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-pink-500/20 border border-white/15 flex items-center justify-center text-cyan-400 mx-auto shadow-2xl">
+          <i data-lucide="lightbulb" class="w-8 h-8"></i>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-dynamic-gradient leading-tight">
+          信息整理哲学
+        </h2>
+        <p class="text-base sm:text-xl text-slate-200 max-w-xl mx-auto leading-relaxed">
+          让杂乱变得清晰，让数据成为决策的坚实基石
+        </p>
+      </div>
+
+      <!-- ==================== 8 个多方向动态漂浮碎片 ==================== -->
+      <div class="absolute inset-0 pointer-events-none">
+        
+        <!-- 碎片 1：感悟 -->
+        <div class="floating-fragment frag-1 pointer-events-auto px-4 py-2.5 rounded-full bg-slate-900/85 backdrop-blur-xl border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-500/15">
+          ✨ 信息整理不是堆砌，而是让选择有迹可循
+        </div>
+
+        <!-- 碎片 2：代码核心方法 -->
+        <div class="floating-fragment frag-2 pointer-events-auto px-4 py-2.5 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-indigo-500/40 text-indigo-200 text-xs sm:text-sm font-mono shadow-lg shadow-indigo-500/15">
+          <span class="text-slate-500">// 核心方法</span><br>
+          <span class="text-cyan-400 font-bold">const</span> method = 分类 → 结构化 → 呈现
+        </div>
+
+        <!-- 碎片 3：金句 -->
+        <div class="floating-fragment frag-3 pointer-events-auto px-5 py-3 rounded-full bg-gradient-to-r from-pink-500/20 to-purple-500/20 backdrop-blur-xl border border-pink-500/40 text-pink-200 text-sm sm:text-base font-black shadow-lg shadow-pink-500/15">
+          把杂乱变有序，把复杂变简单
+        </div>
+
+        <!-- 碎片 4：数据 -->
+        <div class="floating-fragment frag-4 pointer-events-auto px-4 py-2.5 rounded-full bg-slate-900/85 backdrop-blur-xl border border-sky-500/40 text-sky-300 text-xs sm:text-sm font-medium shadow-lg shadow-sky-500/15">
+          📊 500+ 志愿信息 · 200+ 日均册数 · 99% 准确率
+        </div>
+
+        <!-- 碎片 5：认证 -->
+        <div class="floating-fragment frag-5 pointer-events-auto px-4 py-2.5 rounded-full bg-slate-900/85 backdrop-blur-xl border border-purple-500/40 text-purple-300 text-xs sm:text-sm font-medium shadow-lg shadow-purple-500/15">
+          🏅 准大一，已获达摩院 AI 训练师高级认证
+        </div>
+
+        <!-- 碎片 6：代码逻辑 -->
+        <div class="floating-fragment frag-6 pointer-events-auto px-4 py-2 rounded-xl bg-slate-900/90 backdrop-blur-xl border border-indigo-500/40 text-indigo-300 text-xs sm:text-sm font-mono shadow-lg shadow-indigo-500/15">
+          <span class="text-cyan-400 font-bold">if</span>(杂乱) { 分类 } <span class="text-cyan-400 font-bold">else</span> { 呈现 }
+        </div>
+
+        <!-- 碎片 7：思维 -->
+        <div class="floating-fragment frag-7 pointer-events-auto px-4 py-2.5 rounded-full bg-slate-900/85 backdrop-blur-xl border border-cyan-500/40 text-cyan-200 text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-500/15">
+          💡 结构化思维，让信息有序流动
+        </div>
+
+        <!-- 碎片 8：实践 -->
+        <div class="floating-fragment frag-8 pointer-events-auto px-4 py-2.5 rounded-full bg-slate-900/85 backdrop-blur-xl border border-pink-500/40 text-pink-300 text-xs sm:text-sm font-medium shadow-lg shadow-pink-500/15">
+          🗂️ 志愿填报数据库 · 图书馆 FAQ · 校园文档库
+        </div>
+
+      </div>
+
+      <!-- 底部页码 -->
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between z-20 relative">
+        <span>按空格键或向下键翻页</span>
+        <span>第 6 页 / 共 7 页</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第七页：教育与证书 ==================== -->
+  <section class="deck-page w-full h-screen flex items-center justify-center p-6 sm:p-12 lg:p-16">
+    <div class="spotlight-card w-full max-w-6xl rounded-3xl p-8 sm:p-14 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[82vh]">
+      <div class="flex items-center justify-between text-sm sm:text-base border-b border-white/10 pb-4">
+        <span class="flex items-center gap-2.5 text-amber-400 font-bold">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          教育与证书
+        </span>
+        <span class="text-xs sm:text-sm text-slate-400">扎实的理科根基，持续的学习热情与认证背书</span>
+      </div>
+
+      <div class="space-y-6 my-auto">
+        <!-- 教育背景 -->
+        <div class="p-7 rounded-3xl bg-slate-950/70 border border-white/10 space-y-4 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-black text-lg">
+                山大
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white">山东大学</h3>
+                <div class="text-sm sm:text-base text-cyan-400 font-semibold mt-0.5">自动化 · 本科（在读）</div>
+              </div>
+            </div>
+            <span class="text-sm font-mono text-slate-300 font-bold bg-white/5 px-4 py-1.5 rounded-full border border-white/10">2026.09 – 2029.06（预期）</span>
+          </div>
+
+          <ul class="space-y-2 text-sm sm:text-base text-slate-300 leading-relaxed list-disc list-outside ml-6 marker:text-cyan-400 pt-2 border-t border-white/10">
+            <li>河南高考理科考生，26年高考总分650+；</li>
+            <li>主修课程（即将修读）：高等数学、线性代数、C语言程序设计、电路原理、大学英语等；</li>
+            <li>高中阶段成绩优异，数学、英语单科成绩突出，具备扎实的理科基础与较强的学习能力。</li>
+          </ul>
+        </div>
+
+        <!-- 荣誉与证书 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex items-center gap-3 text-sm text-slate-200 shadow-md">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            阿里巴巴达摩院人工智能训练师（高级）认证
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex items-center gap-3 text-sm text-slate-200 shadow-md">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            阿里巴巴达摩院人工智能训练师（初级）认证
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex items-center gap-3 text-sm text-slate-200 shadow-md">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            河南省高中数学竞赛二等奖
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex items-center gap-3 text-sm text-slate-200 shadow-md">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            第二十一届『外研社杯』全国中学生外语素养大赛 三等奖
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex items-center gap-3 text-sm text-slate-200 sm:col-span-2 lg:col-span-2 shadow-md">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            高中校级『优秀志愿者』称号
+          </div>
+        </div>
+
+        <!-- 获奖照片 -->
+        <div class="grid grid-cols-3 gap-4 pt-1">
+          <div class="rounded-2xl overflow-hidden border border-white/15 cursor-zoom-in bg-slate-950 group hover:border-cyan-500/40 transition-all shadow-lg" onclick="openLightbox('1.webp', '1.jpg')">
+            <picture>
+              <source srcset="1.webp" type="image/webp">
+              <img src="1.jpg" alt="获奖照片（一）" class="w-full h-24 sm:h-32 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'">
+            </picture>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/15 cursor-zoom-in bg-slate-950 group hover:border-cyan-500/40 transition-all shadow-lg" onclick="openLightbox('3.webp', '3.jpg')">
+            <picture>
+              <source srcset="3.webp" type="image/webp">
+              <img src="3.jpg" alt="获奖照片（二）" class="w-full h-24 sm:h-32 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'">
+            </picture>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/15 cursor-zoom-in bg-slate-950 group hover:border-cyan-500/40 transition-all shadow-lg" onclick="openLightbox('2.webp', '2.jpg')">
+            <picture>
+              <source srcset="2.webp" type="image/webp">
+              <img src="2.jpg" alt="获奖照片（三）" class="w-full h-24 sm:h-32 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'">
+            </picture>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 pt-4 border-t border-white/10 flex justify-between">
+        <span>© 2026 李明轩 · 个人简历</span>
+        <span>第 7 页 / 共 7 页 (完)</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== 全局 Toast ==================== -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-slate-900/95 text-cyan-300 text-sm font-bold border border-cyan-500/40 backdrop-blur-2xl shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
+  <i data-lucide="check-circle" class="w-5 h-5 text-cyan-400"></i>
+  <span id="toastText">邮箱已复制</span>
+</div>
+
+<!-- ==================== 灯箱 Lightbox ==================== -->
+<div id="lightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="" class="max-w-[90vw] max-h-[90vh] rounded-2xl object-contain shadow-2xl border border-white/15">
+</div>
+
+<!-- ==================== 交互脚本 ==================== -->
+<script>
+  let currentPage = 0;
+  const totalPages = 7;
+  let isScrolling = false;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    initStarField();
+    initSpotlight();
+    initFloatingParallax();
+    updateUI();
+  });
+
+  // 1. 聚光灯跟随
+  function initSpotlight() {
+    const cards = document.querySelectorAll('.spotlight-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // 2. 灵感碎片鼠标视差微漂移
+  function initFloatingParallax() {
+    const scene = document.getElementById('philosophyScene');
+    if (!scene) return;
+    const frags = scene.querySelectorAll('.floating-fragment');
+    scene.addEventListener('mousemove', (e) => {
+      const rect = scene.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      frags.forEach((frag, idx) => {
+        const factor = (idx % 3 + 1) * 12;
+        frag.style.translate = `${x * factor}px ${y * factor}px`;
+      });
+    });
+    scene.addEventListener('mouseleave', () => {
+      frags.forEach(frag => { frag.style.translate = '0px 0px'; });
+    });
+  }
+
+  // 3. 切页核心逻辑
+  function goToPage(index) {
+    if (index < 0 || index >= totalPages) return;
+    currentPage = index;
+    const slider = document.getElementById('deckSlider');
+    slider.style.transform = `translateY(-${currentPage * 100}vh)`;
+    updateUI();
+  }
+
+  function nextPage() {
+    if (currentPage < totalPages - 1) goToPage(currentPage + 1);
+  }
+
+  function prevPage() {
+    if (currentPage > 0) goToPage(currentPage - 1);
+  }
+
+  function updateUI() {
+    const dots = document.querySelectorAll('.deck-dot');
+    dots.forEach((dot, idx) => {
+      if (idx === currentPage) {
+        dot.className = 'deck-dot w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/30 transition-all';
+      } else {
+        dot.className = 'deck-dot w-3 h-3 rounded-full bg-slate-700 hover:bg-slate-400 transition-all';
+      }
+    });
+
+    const navTabs = document.querySelectorAll('.nav-tab-btn');
+    navTabs.forEach((tab, idx) => {
+      if (idx === currentPage) {
+        tab.className = 'nav-tab-btn px-4 py-2 rounded-full text-cyan-300 bg-white/10 transition-all font-bold';
+      } else {
+        tab.className = 'nav-tab-btn px-4 py-2 rounded-full text-slate-400 hover:text-cyan-300 hover:bg-white/5 transition-all font-semibold';
+      }
+    });
+
+    const counter = document.getElementById('pageCounter');
+    if (counter) counter.innerText = `0${currentPage + 1} / 07`;
+  }
+
+  // 4. 滚轮防抖切页
+  window.addEventListener('wheel', (e) => {
+    if (isScrolling) return;
+    if (Math.abs(e.deltaY) > 25) {
+      isScrolling = true;
+      if (e.deltaY > 0) {
+        nextPage();
+      } else {
+        prevPage();
+      }
+      setTimeout(() => { isScrolling = false; }, 850);
+    }
+  }, { passive: true });
+
+  // 5. 键盘监听
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+      e.preventDefault();
+      nextPage();
+    } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+      e.preventDefault();
+      prevPage();
+    } else if (e.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+
+  // 6. 触屏手势
+  let touchStartY = 0;
+  window.addEventListener('touchstart', (e) => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    const touchEndY = e.changedTouches[0].clientY;
+    const diff = touchStartY - touchEndY;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) nextPage();
+      else prevPage();
+    }
+  }, { passive: true });
+
+  // 7. 强化版：高光星座星网 + 发光脉冲星 + 密集流星群 Canvas 引擎
+  function initStarField() {
+    const canvas = document.getElementById('starCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let stars = [];
+    let shootingStars = [];
+    let mouse = { x: -1000, y: -1000 };
+
+    window.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    const starPalette = [
+      { r: 240, g: 249, b: 255 }, // 晶钻冷白
+      { r: 34, g: 211, b: 238 },  // 电光青
+      { r: 129, g: 140, b: 248 }, // 极光紫蓝
+      { r: 244, g: 114, b: 182 }  // 霓虹粉
+    ];
+
+    class Star {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 2.2 + 0.5;
+        this.color = starPalette[Math.floor(Math.random() * starPalette.length)];
+        this.maxAlpha = Math.random() * 0.85 + 0.25;
+        this.alpha = Math.random() * this.maxAlpha;
+        this.speed = Math.random() * 0.02 + 0.008;
+        this.vx = (Math.random() - 0.5) * 0.25;
+        this.vy = -(Math.random() * 0.25 + 0.08);
+        this.isGlow = Math.random() < 0.15; // 15% 带光晕十字脉冲星
+      }
+      update() {
+        this.alpha += this.speed;
+        if (this.alpha > this.maxAlpha || this.alpha < 0.1) {
+          this.speed = -this.speed;
+        }
+        
+        // 鼠标引力扰动微漂移
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          this.x -= (dx / dist) * 0.6;
+          this.y -= (dy / dist) * 0.6;
+        }
+
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.y < 0) this.y = height;
+        if (this.x < 0) this.x = width;
+        if (this.x > width) this.x = 0;
+      }
+      draw() {
+        const { r, g, b } = this.color;
+        const a = Math.max(0, this.alpha);
+
+        // 绘制中心星核
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 绘制外发光光晕与十字芒
+        if (this.isGlow && a > 0.35) {
+          // 柔和 Halo
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a * 0.25})`;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size * 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 光芒十字
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${a * 0.65})`;
+          ctx.lineWidth = 0.8;
+          const crossLen = this.size * 4.5;
+          ctx.beginPath();
+          ctx.moveTo(this.x - crossLen, this.y);
+          ctx.lineTo(this.x + crossLen, this.y);
+          ctx.moveTo(this.x, this.y - crossLen);
+          ctx.lineTo(this.x, this.y + crossLen);
+          ctx.stroke();
+        }
+      }
+    }
+
+    class ShootingStar {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * width * 1.3;
+        this.y = Math.random() * (height * 0.6);
+        this.len = Math.random() * 140 + 70;
+        this.speed = Math.random() * 12 + 9;
+        this.size = Math.random() * 1.8 + 0.8;
+        this.alpha = 1;
+        this.active = false;
+      }
+      launch() {
+        this.reset();
+        this.active = true;
+      }
+      update() {
+        if (!this.active) return;
+        this.x -= this.speed;
+        this.y += this.speed * 0.65;
+        this.alpha -= 0.016;
+        if (this.alpha <= 0 || this.x < -100 || this.y > height + 100) {
+          this.active = false;
+        }
+      }
+      draw() {
+        if (!this.active) return;
+        const tailX = this.x + this.len;
+        const tailY = this.y - this.len * 0.65;
+        const grad = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${this.alpha})`);
+        grad.addColorStop(0.2, `rgba(34, 211, 238, ${this.alpha * 0.9})`);
+        grad.addColorStop(0.6, `rgba(168, 85, 247, ${this.alpha * 0.4})`);
+        grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = this.size;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // 头部火花
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    resize();
+    for (let i = 0; i < 140; i++) stars.push(new Star());
+    for (let i = 0; i < 4; i++) shootingStars.push(new ShootingStar());
+
+    // 显著提高流星生成频率（每 2.5 秒触发一次）
+    setInterval(() => {
+      const inactive = shootingStars.find(s => !s.active);
+      if (inactive) inactive.launch();
+    }, 2500);
+
+    window.addEventListener('resize', () => {
+      resize();
+      stars = [];
+      for (let i = 0; i < 140; i++) stars.push(new Star());
+    });
+
+    // 绘制星座连线拓扑
+    function drawConstellations() {
+      const maxDist = 95;
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          const dx = stars[i].x - stars[j].x;
+          const dy = stars[i].y - stars[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const lineAlpha = (1 - dist / maxDist) * 0.2 * Math.min(stars[i].alpha, stars[j].alpha);
+            if (lineAlpha > 0.015) {
+              ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha})`;
+              ctx.lineWidth = 0.6;
+              ctx.beginPath();
+              ctx.moveTo(stars[i].x, stars[i].y);
+              ctx.lineTo(stars[j].x, stars[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      drawConstellations();
+      stars.forEach(star => { star.update(); star.draw(); });
+      shootingStars.forEach(s => { s.update(); s.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+
+  // 8. 复制邮箱
+  function copyEmail() {
+    const email = '430921413@qq.com';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        showToast('已复制邮箱：' + email);
+      }).catch(() => fallbackCopy(email));
+    } else {
+      fallbackCopy(email);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已复制邮箱：' + text);
+    } catch (e) {
+      showToast('请手动复制：' + text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    toastText.textContent = msg;
+    toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+    }, 2400);
+  }
+
+  // 9. Tab 切换
+  function switchTab(type, index) {
+    const buttons = document.querySelectorAll(`.${type}-tab-btn`);
+    buttons.forEach(btn => {
+      if (parseInt(btn.getAttribute('data-index')) === index) {
+        btn.className = `${type}-tab-btn px-5 py-2 rounded-full font-bold transition-all bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm`;
+      } else {
+        btn.className = `${type}-tab-btn px-4 py-2 rounded-full font-bold transition-all text-slate-400 hover:text-white text-xs sm:text-sm`;
+      }
+    });
+
+    const panels = document.querySelectorAll(`.${type}-panel`);
+    panels.forEach((panel, i) => {
+      if (i === index) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    });
+  }
+
+  // 10. 灯箱
+  function openLightbox(webp, jpg) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    img.src = webp || jpg;
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+  }
+</script>
+</body>
+</html>
